@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Pagination</title>
+<style>
+  .card { border:1px solid #ccc; padding:10px; margin:5px 0; border-radius:5px; background-color:beige;}
+  button { padding:5px 10px; margin-right:5px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<h2>Events</h2>
+<div id="events"></div>
+<button onclick="prev('events')">Prev</button>
+<button onclick="next('events')">Next</button>
+
+<h2>Students</h2>
+<div id="students"></div>
+<button onclick="prev('students')">Prev</button>
+<button onclick="next('students')">Next</button>
+
+<script>
+const lists = {
+  events: [
+    "Tech Fest - 2025-09-20",
+    "Cultural Night - 2025-10-05",
+    "Sports Meet - 2025-11-10",
+    "Hackathon - 2025-12-01",
+    "Cognizance - 2025-12-12"
+  ],
+  students: [
+    "Aditi Sharma - B.Tech CSE",
+    "Rahul Verma - B.Com",
+    "Neha Gupta - MBA",
+    "Karan Singh - B.Tech ECE",
+    "Vijay Desai- M.Tech ECE"
+  ]
+};
+
+const perPage = 2;
+const page = { events: 1, students: 1 };
+
+function show(listName){
+  const container = document.getElementById(listName);
+  container.innerHTML = "";
+  const start = (page[listName]-1)*perPage;
+  const end = start + perPage;
+  
+  for(let i=start; i<end && i<lists[listName].length; i++){
+    const div = document.createElement("div");
+    div.className = "card";
+    div.textContent = lists[listName][i];
+    container.appendChild(div);
+  }
+}
+
+function next(listName){
+  if(page[listName]*perPage < lists[listName].length) page[listName]++;
+  show(listName);
+}
+
+function prev(listName){
+  if(page[listName] > 1) page[listName]--;
+  show(listName);
+}
+
+
+show('events');
+show('students');
+</script>
+
+</body>
+</html>
